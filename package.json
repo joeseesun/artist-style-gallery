@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "build:artists": "tsx scripts/build-artists.ts",
+    "capture:screenshots": "tsx scripts/capture-screenshots.ts",
     "generate:images": "tsx scripts/generate-images.ts",
     "generate:all": "tsx scripts/generate-all-images.ts"
   },
@@ -24,6 +25,7 @@
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.1",
     "eslint-config-next": "^16.2.6",
+    "playwright": "^1.60.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   }
