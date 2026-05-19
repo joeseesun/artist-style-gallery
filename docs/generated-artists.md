@@ -9,7 +9,8 @@ Updated: 2026-05-19 Asia/Shanghai
 - Artists omitted because no WebP image was generated: 117
 - Orphan WebP files not present in source data: 0
 - Final website data intentionally includes only artists with local generated WebP images.
-- Unified prompt: `远处是山，近处是深林和小溪，{画家名字}风格的一幅画`
+- Unified prompt source: `data/site-config.ts`
+- Current unified prompt: `远处是山，近处是深林和小溪，{画家名字}风格的一幅画`
 - Final generation provider used for the last pass: HiAPI chat completions, `gpt-image-2`, `1:1`, `1K`.
 
 ## Retained Artists With Images

@@ -4,14 +4,14 @@ import Image from "next/image";
 import { Check, ChevronLeft, ChevronRight, Copy, Heart, Search, SlidersHorizontal, X, ZoomIn } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Artist } from "@/data/artists";
-import { getPrompt, movementFilters } from "@/data/artists";
+import { getPrompt, movementFilters, siteConfig } from "@/data/artists";
 
 type StyleGalleryProps = {
   artists: Artist[];
   promptTemplate: string;
 };
 
-const favoritesKey = "artist-style-gallery:favorites";
+const favoritesKey = "qiaomu-artist-style:favorites";
 
 type ArtworkImageProps = {
   artist: Artist;
@@ -179,9 +179,9 @@ export function StyleGallery({ artists, promptTemplate }: StyleGalleryProps) {
     <main className="shell">
       <section className="hero" aria-labelledby="page-title">
         <div className="heroCopy">
-          <p className="eyebrow">Prompt controlled style study</p>
-          <h1 id="page-title">画家风格图鉴</h1>
-          <p className="lede">同一片山林溪水，用不同画家的视觉语言生成，直接观察线条、色彩、空间和情绪的差异。</p>
+          <p className="eyebrow">{siteConfig.eyebrow}</p>
+          <h1 id="page-title">{siteConfig.pageTitle}</h1>
+          <p className="lede">{siteConfig.lede}</p>
         </div>
 
         <div className="promptPanel" aria-label="统一提示词">

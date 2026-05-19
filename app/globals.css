@@ -523,28 +523,73 @@ button {
 }
 
 @media (max-width: 720px) {
+  html {
+    overflow-x: hidden;
+  }
+
   .shell {
-    padding: 16px;
+    padding: 14px;
+    background-size: 26px 26px;
   }
 
   .hero {
-    padding-top: 24px;
+    gap: 18px;
+    padding: 20px 0 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 16vw, 68px);
+  }
+
+  .lede {
+    font-size: 17px;
   }
 
   .promptPanel {
+    gap: 8px;
+    padding: 16px;
     box-shadow: 5px 5px 0 var(--ink);
   }
 
-  .toolbar {
-    grid-template-columns: 1fr;
+  .promptPanel strong {
+    overflow-wrap: anywhere;
+    font-size: 18px;
   }
 
   .toolbar {
     position: static;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 0;
+  }
+
+  .movementTabs {
+    margin-right: -14px;
+    padding: 0 14px 4px 0;
+    scrollbar-width: none;
+  }
+
+  .movementTabs::-webkit-scrollbar {
+    display: none;
   }
 
   .galleryGrid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .artistCard {
+    padding: 10px;
+  }
+
+  .cardBody {
+    align-items: start;
+  }
+
+  .cardBody h2,
+  .lightboxMeta h2 {
+    overflow-wrap: anywhere;
+    font-size: 22px;
   }
 
   .facts {
@@ -552,11 +597,14 @@ button {
   }
 
   .lightbox {
-    padding: 12px;
+    align-items: stretch;
+    padding: 0;
   }
 
   .lightboxFrame {
-    max-height: calc(100vh - 24px);
+    width: 100%;
+    max-height: 100vh;
+    border: 0;
   }
 
   .lightboxImageWrap {
@@ -564,11 +612,12 @@ button {
   }
 
   .lightboxImage {
-    max-height: 54vh;
+    max-height: 52vh;
   }
 
   .lightboxMeta {
-    padding: 16px;
+    max-height: 48vh;
+    padding: 16px 16px 20px;
   }
 
   .lightboxNav {

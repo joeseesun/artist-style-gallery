@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/data/site-config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Artist Style Gallery",
-  description: "同一提示词下的画家风格浏览图库。"
+  title: siteConfig.name,
+  description: siteConfig.description
 };
 
 export default function RootLayout({

@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { artists, getPrompt } from "../data/artists";
+import { artists, getPrompt, siteConfig } from "../data/artists";
 
 type HiApiContentPart = {
   type?: string;
@@ -52,6 +52,7 @@ const limit = args.has("limit") ? Number(args.get("limit")) : artists.length;
 const offset = args.has("offset") ? Number(args.get("offset")) : 0;
 const webpQuality = args.has("quality") ? String(args.get("quality")) : "82";
 const stopOnError = args.get("stop-on-error") === "true";
+const force = args.get("force") === "true";
 const attempts = args.has("attempts") ? Number(args.get("attempts")) : 3;
 const timeoutMs = args.has("timeout") ? Number(args.get("timeout")) : 180_000;
 const concurrency = args.has("concurrency") ? Number(args.get("concurrency")) : 1;
@@ -253,7 +254,7 @@ async function requestOpenRouterImage(prompt: string) {
       Authorization: `Bearer ${providerConfig.apiKey}`,
       "Content-Type": "application/json",
       "HTTP-Referer": "http://localhost:3057",
-      "X-Title": "Artist Style Gallery"
+      "X-Title": siteConfig.name
     },
     body: JSON.stringify({
       model,
@@ -435,7 +436,7 @@ async function generateArtist(artist: (typeof artists)[number]) {
   const tempPath = join(outputDir, `${artist.id}.tmp.png`);
   const lockPath = join(outputDir, `${artist.id}.lock`);
 
-  if (existsSync(outputPath)) {
+  if (existsSync(outputPath) && !force) {
     console.log(`Skip ${artist.displayName}: already generated.`);
     return null;
   }
@@ -477,7 +478,7 @@ async function generateArtist(artist: (typeof artists)[number]) {
 
 async function acquireGenerationLock(lockPath: string, outputPath: string, displayName: string) {
   while (true) {
-    if (existsSync(outputPath)) {
+    if (existsSync(outputPath) && !force) {
       console.log(`Skip ${displayName}: already generated.`);
       return null;
     }

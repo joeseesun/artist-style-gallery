@@ -20,6 +20,10 @@ async function main() {
   await cards.waitFor({ state: "visible" });
   await cards.screenshot({ path: join(outputDir, "artist-card-sample.png") });
 
+  await page.setViewportSize({ width: 390, height: 920 });
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  await page.screenshot({ path: join(outputDir, "mobile-screenshot.png"), fullPage: false });
+
   await browser.close();
 }
 

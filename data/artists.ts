@@ -1,4 +1,6 @@
 import { generatedArtists } from "./artists.generated";
+export { getPrompt, siteConfig } from "./site-config";
+import { siteConfig } from "./site-config";
 
 export type Artist = {
   id: string;
@@ -19,7 +21,7 @@ export type MovementFilter = {
   label: string;
 };
 
-export const promptTemplate = "远处是山，近处是深林和小溪，{artist}风格的一幅画";
+export const promptTemplate = siteConfig.promptTemplate;
 
 export const artists = generatedArtists;
 
@@ -29,7 +31,3 @@ export const movementFilters: MovementFilter[] = [
     ([value, label]) => ({ value, label })
   )
 ];
-
-export function getPrompt(artistName: string) {
-  return promptTemplate.replace("{artist}", artistName);
-}
