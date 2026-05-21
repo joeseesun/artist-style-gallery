@@ -10,6 +10,7 @@
     "build:artists": "tsx scripts/build-artists.ts",
     "capture:screenshots": "tsx scripts/capture-screenshots.ts",
     "generate:images": "tsx scripts/generate-images.ts",
+    "generate:thumbs": "tsx scripts/generate-thumbnails.ts",
     "generate:all": "tsx scripts/generate-all-images.ts"
   },
   "dependencies": {

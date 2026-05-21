@@ -18,13 +18,18 @@ type ArtworkImageProps = {
   alt: string;
   className: string;
   height: number;
+  src?: string;
   priority?: boolean;
   width: number;
 };
 
-function ArtworkImage({ artist, alt, className, height, priority = false, width }: ArtworkImageProps) {
+function getThumbnailSrc(src: string) {
+  return src.replace("/generated/", "/generated/thumbs/");
+}
+
+function ArtworkImage({ artist, alt, className, height, priority = false, src = artist.image, width }: ArtworkImageProps) {
   const [failedImage, setFailedImage] = useState<string | null>(null);
-  const failed = failedImage === artist.image;
+  const failed = failedImage === src;
 
   if (failed) {
     return (
@@ -41,10 +46,12 @@ function ArtworkImage({ artist, alt, className, height, priority = false, width 
       alt={alt}
       className={className}
       height={height}
-      onError={() => setFailedImage(artist.image)}
+      loading={priority ? "eager" : "lazy"}
+      onError={() => setFailedImage(src)}
       priority={priority}
+      fetchPriority={priority ? "high" : "low"}
       sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 25vw"
-      src={artist.image}
+      src={src}
       width={width}
     />
   );
@@ -228,8 +235,9 @@ export function StyleGallery({ artists, promptTemplate }: StyleGalleryProps) {
                   artist={artist}
                   alt={`${artist.chineseName} ${artist.displayName} 风格生成图`}
                   className="artImage"
-                  height={720}
-                  width={720}
+                  height={480}
+                  src={getThumbnailSrc(artist.image)}
+                  width={480}
                 />
                 <span className="zoomHint">
                   <ZoomIn size={17} aria-hidden="true" />
