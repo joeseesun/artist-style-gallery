@@ -121,6 +121,7 @@ button {
   padding: 0 14px;
   border: 1px solid var(--line);
   background: rgba(255, 250, 241, 0.82);
+  position: relative;
 }
 
 .searchBox input {
@@ -130,6 +131,24 @@ button {
   background: transparent;
   color: var(--ink);
   font-size: 15px;
+}
+
+.searchClear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.searchClear:hover {
+  color: var(--ink);
 }
 
 .movementTabs {
@@ -145,9 +164,9 @@ button {
 .iconButton,
 .textButton {
   display: inline-flex;
-  min-height: 38px;
   align-items: center;
   justify-content: center;
+  min-height: 38px;
   gap: 7px;
   border: 1px solid var(--line);
   background: rgba(255, 250, 241, 0.72);
@@ -162,6 +181,36 @@ button {
 .tab.active {
   border-color: var(--ink);
   background: var(--ink);
+  color: var(--paper);
+}
+
+.tabCount {
+  color: inherit;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.6;
+  margin-left: 4px;
+}
+
+.tab.active .tabCount {
+  opacity: 0.85;
+}
+
+.tabFavorites {
+  gap: 5px;
+  padding: 0 10px;
+  border-color: rgba(168, 59, 45, 0.2);
+}
+
+.tabFavorites:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.tabFavorites.active {
+  border-color: var(--red);
+  background: var(--red);
   color: var(--paper);
 }
 
@@ -366,6 +415,23 @@ button {
   line-height: 1.45;
 }
 
+/* No results */
+.noResults {
+  grid-column: 1 / -1;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 60px 28px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.noResults p {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -393,6 +459,12 @@ button {
   border: 1px solid rgba(255, 250, 241, 0.3);
   background: #fff9ed;
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+  transform: scale(0.96);
+}
+
+.lightboxFrame.lightboxFrameVisible {
+  transform: scale(1);
+  transition: transform 220ms ease;
 }
 
 .lightboxImageWrap {
@@ -401,6 +473,7 @@ button {
   place-items: center;
   padding: 18px;
   background: #16130f;
+  position: relative;
 }
 
 .lightboxImage {
@@ -414,6 +487,24 @@ button {
 .lightboxImage.imageFallback {
   width: min(720px, 100%);
   aspect-ratio: 1;
+}
+
+.lightboxImageLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: #16130f;
+}
+
+.lightboxImageLoading::after {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(255, 250, 241, 0.15);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin 600ms linear infinite;
 }
 
 .lightboxMeta {
@@ -494,6 +585,78 @@ button {
   background: var(--ink);
 }
 
+.lightboxShortcutHint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 250, 241, 0.35);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Hover Zoom Preview */
+
+.hoverZoomPreview {
+  border: 1px solid rgba(255, 250, 241, 0.3);
+  border-radius: 4px;
+  background: #16130f;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.36);
+  opacity: 0;
+  animation: hoverZoomFadeIn 180ms ease forwards;
+}
+
+@keyframes hoverZoomFadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.hoverZoomImage {
+  display: block;
+  object-fit: contain;
+}
+
+/* Scroll to top button */
+.scrollTop {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: scrollTopIn 200ms ease forwards;
+}
+
+.scrollTop:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@keyframes scrollTopIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -501,6 +664,19 @@ button {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+}
+
+/* Mobile - disable hover zoom */
+@media (hover: none) {
+  .hoverZoomPreview {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hoverZoomPreview {
+    display: none;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -628,5 +804,14 @@ button {
   .lightboxClose {
     width: 38px;
     height: 38px;
+  }
+
+  .scrollTop {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .lightboxShortcutHint {
+    display: none;
   }
 }
